@@ -40,6 +40,10 @@ warnings.filterwarnings('ignore')
 # =====================================================================
 RANDOM_SEED = 42
 np.random.seed(RANDOM_SEED)
+# Also seed the stdlib RNG: nx.gnp_random_graph (DAG generation) uses it,
+# and it otherwise starts from OS entropy -> a different DAG per process.
+import random
+random.seed(RANDOM_SEED)
 
 # =====================================================================
 # 1. CORE DATA STRUCTURES
